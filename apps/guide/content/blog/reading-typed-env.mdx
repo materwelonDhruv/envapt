@@ -80,7 +80,7 @@ Most typed-env libraries ask you to learn their schema. envapt doesn't have one.
 If your code already validates things with zod (or valibot, or arktype), hand that schema to envapt and it uses it:
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapter } from 'envapt';
 // ---cut---
 const port = Envapter.getRequired('PORT', z.coerce.number().int().min(1024));
@@ -92,7 +92,7 @@ t3-env and znv do this job too, and do it well, but they're built on zod, where 
 `getRequired` runs the value through the schema and returns whatever the schema outputs, typed. A bad `PORT` throws on the `getRequired` line, with the validator's issues on the error. The hand-written version gives you a `NaN` that some later arithmetic turns into garbage. For an optional value, `getAs` takes the same schema plus a fallback, returned as-is on a missing value, so it has to already satisfy the type because the schema never runs on it:
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapter } from 'envapt';
 // ---cut---
 const timeout = Envapter.getAs('TIMEOUT_MS', z.coerce.number(), 30000);
@@ -104,7 +104,7 @@ const timeout = Envapter.getAs('TIMEOUT_MS', z.coerce.number(), 30000);
 The same reads bind to a class field with a decorator. The default form is a TC39 accessor decorator. Static fields use `static accessor`, instance fields use `accessor x!`, and no `experimentalDecorators` flag is needed.
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapt, Converters } from 'envapt';
 // ---cut---
 class Config {

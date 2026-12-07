@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 
 import { type as ark } from 'arktype';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { z } from 'zod/v4';
+import { z } from 'zod';
 
 import { Converters, Envapter, EnvaptError, EnvaptErrorCodes } from '../src';
 import { resetDebugForTesting } from '../src/infra/Debug';

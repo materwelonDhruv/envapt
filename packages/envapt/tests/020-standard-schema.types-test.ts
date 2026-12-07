@@ -1,5 +1,5 @@
 import { expectTypeOf } from 'vitest';
-import { z } from 'zod/v4';
+import { z } from 'zod';
 
 import { Envapter } from '../src';
 

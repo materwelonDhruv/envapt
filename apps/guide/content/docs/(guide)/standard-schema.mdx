@@ -11,7 +11,7 @@ Zod, valibot, arktype, and others implement [Standard Schema](https://standardsc
 <Tab value="zod">
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapter } from 'envapt';
 // ---cut---
 const poolSize = Envapter.getAs('DATABASE_POOL_SIZE', z.coerce.number().int().min(1).max(100));
@@ -74,7 +74,7 @@ Zod types `validate` as returning a result or a Promise of a result, so that typ
 A missing or empty value returns the fallback, or `undefined` without one. The schema runs only on a value that is set, so the fallback never goes through it. A default on the schema, like zod's `.default()`, never applies either. TypeScript checks the fallback's type against the schema's output, but nothing checks the value at runtime. A token's fallback is different, because envapt checks it against the [token](/docs/converters).
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapter } from 'envapt';
 // ---cut---
 const poolSize = Envapter.getAs('DATABASE_POOL_SIZE', z.coerce.number().int().min(1).max(100), 500);
@@ -117,7 +117,7 @@ To require the value, or to check a group of variables in one call, pass the sch
 {/* prettier-ignore-end */}
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapt, Envapter } from 'envapt';
 // ---cut---
 class Config extends Envapter {
