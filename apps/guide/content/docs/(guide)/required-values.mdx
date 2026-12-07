@@ -8,7 +8,7 @@ If a value is wrong, a plain read often returns something and the app keeps runn
 With one required read per variable, only the first bad value threw. You fixed it, deployed again, and hit the next one. `getRequiredAll` reads the whole group and reports every missing key in one error, or every malformed key in one error:
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapter, Converters } from 'envapt';
 // ---cut---
 export const config = Envapter.getRequiredAll(

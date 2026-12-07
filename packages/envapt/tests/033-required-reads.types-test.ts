@@ -1,7 +1,7 @@
 import { type as ark } from 'arktype';
 import * as v from 'valibot';
 import { expectTypeOf } from 'vitest';
-import { z } from 'zod/v4';
+import { z } from 'zod';
 
 import { Converters, Envapter } from '../src';
 

@@ -21,7 +21,7 @@ envapt has two surfaces. They read the same values through the same cache. Pick 
 
 ```ts
 import { Envapter, Converters } from 'envapt';
-import { z } from 'zod/v4';
+import { z } from 'zod';
 
 Envapter.get('API_KEY'); // string | undefined
 Envapter.get('API_KEY', 'dev-key'); // string
@@ -162,7 +162,7 @@ import 'envapt/config'; // ESM, top of entry
 `Envapter.getAs`, `Envapter.getRequired`, and `@Envapt({ schema })` validate through any Standard Schema validator: zod, valibot, arktype, or a hand-rolled `StandardSchemaV1`. The result type is the schema's output. A missing value returns the fallback, or `undefined` without one. `getRequired` and `required: true` throw `MissingEnvValue` for it instead.
 
 ```ts
-import { z } from 'zod/v4';
+import { z } from 'zod';
 Envapter.getAs('PORT', z.coerce.number().int().min(1024).max(65535), 3000); // number
 Envapter.getRequired('PORT', z.coerce.number().int().min(1024).max(65535)); // number, throws when unset
 ```

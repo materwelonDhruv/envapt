@@ -78,7 +78,7 @@ TypeScript rejects a mistyped token. It also rejects a fallback of the wrong typ
 If you relied on the throw, move the read to `getRequired`, which now takes a [Standard Schema](/docs/standard-schema):
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapter } from 'envapt';
 // ---cut---
 const port = Envapter.getRequired('PORT', z.coerce.number().int().min(1024));

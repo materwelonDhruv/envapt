@@ -178,7 +178,7 @@ Nothing reads a field until your code does, so a missing `DATABASE_URL` throws o
 A converter such as `Converters.Port` returns your fallback without an error when it can't convert a value. A schema checks the value against your rules. If it rejects the value, the read throws `SchemaValidationFailed` (208), or `InvalidEnvValue` (210) on a `required` field. A field that isn't required still throws. Pass `schema` for a Standard Schema validator. The field type is the schema's output, with `| undefined` unless you add `required: true` or a `fallback`.
 
 ```ts twoslash
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Envapt } from 'envapt';
 // ---cut---
 class Config {
